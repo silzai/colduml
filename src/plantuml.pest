@@ -1,0 +1,115 @@
+// =========================
+// Root
+// =========================
+
+file = { SOI ~ ws* ~ startuml ~ ws* ~ statement* ~ enduml ~ ws* ~ EOI }
+
+startuml = { "@startuml" ~ identifier? ~ NEWLINE }
+enduml   = { "@enduml" ~ NEWLINE? }
+
+// =========================
+// Statements
+// =========================
+
+statement = _{
+    deployment_element
+  | relationship
+  | skinparam
+  | comment
+  | NEWLINE
+}
+
+// =========================
+// Deployment Elements
+// =========================
+
+deployment_element = {
+    element_type ~ ws+ ~ element_decl ~ ws* ~ element_block? ~ NEWLINE?
+}
+
+element_type = {
+    "node"
+  | "cloud"
+  | "database"
+  | "frame"
+  | "rectangle"
+  | "component"
+}
+
+element_decl = {
+    quoted_string ~ ws* ~ alias?
+  | identifier ~ ws* ~ alias?
+}
+
+alias = { "as" ~ ws+ ~ identifier }
+
+element_block = { "{" ~ ws* ~ statement* ~ "}" }
+
+// =========================
+// Relationships
+// =========================
+
+relationship = {
+    endpoint ~ ws* ~ arrow ~ ws* ~ endpoint ~ ws* ~ label? ~ NEWLINE?
+}
+
+endpoint = {
+    identifier
+  | quoted_string
+}
+
+arrow = {
+    "->"
+  | "<-"
+  | "-->"
+  | "<--"
+  | "--"
+  | "..>"
+  | "<.."
+  | ".."
+}
+
+label = { ":" ~ ws* ~ label_text }
+
+label_text = { (!NEWLINE ~ ANY)+ }
+
+// =========================
+// Skinparam (ignored structurally)
+// =========================
+
+skinparam = {
+    "skinparam" ~ (!NEWLINE ~ ANY)* ~ NEWLINE
+}
+
+// =========================
+// Comments
+// =========================
+
+comment = {
+    single_line_comment
+  | multi_line_comment
+}
+
+single_line_comment = {
+    "'" ~ (!NEWLINE ~ ANY)* ~ NEWLINE
+}
+
+multi_line_comment = {
+    "/'" ~ (!"'/”" ~ ANY)* ~ "'/"
+}
+
+// =========================
+// Lexical Rules
+// =========================
+
+identifier = @{
+    (ASCII_ALPHANUMERIC | "_" | "-")+
+}
+
+quoted_string = @{
+    "\"" ~ (!"\"" ~ ANY)* ~ "\""
+}
+
+ws = _{ " " | "\t" }
+
+NEWLINE = _{ "\r\n" | "\n" }

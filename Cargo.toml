@@ -1,0 +1,13 @@
+[package]
+name = "better_diagram"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.100"
+clap = "4.5.53"
+pest = "2.8.4"
+pest_derive = "2.8.4"
+petgraph = "0.8.3"
+rand = "0.9.2"
+svg = "0.18.0"
