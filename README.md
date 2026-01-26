@@ -20,8 +20,9 @@ I choose the open-source plantuml language to implement my solution, but only th
 The execution process in main.rs first takes a plantuml file and converts it into a graph, then the graph is sent to `layout/compute_column_layout` to layout the graph i.e., determine the x and y positions of the nodes, and edges. Then `render_svg` is called to output a svg drawing of the layout.
 
 # TODO
-- [ ] Ensure the layout algorithms are true to the papers
+- [ ] Ensure the layout algorithms are true to the papers (Clean up the AI Slop)
 - [ ] Custom positioning of nodes using plantuml code
+- [ ] Add appropriate image/svg for each element (as opposed to a rectangle that is used for testing at the moment)
 - [ ] Fix warnings
 
 Contributions are welcome.
