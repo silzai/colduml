@@ -2,6 +2,9 @@
 > **DISCLAIMER**
 > Even though the project description claims to make better diagrams than plantuml, I have not reached anywhere near that level, but the goal is to do that using column-based layouts [1].
 
+> [!WARNING]
+> Project is incomplete, I have been busy with some other stuff, I'll get back to it when free.
+
 # Description
 This project was inspired by plantuml not giving pleasing layouts to too many nodes in a deployment diagram, so I used a little help from claude, and some papers to attempt to make better diagrams, but this still needs much work. 
 
